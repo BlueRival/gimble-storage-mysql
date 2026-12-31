@@ -76,7 +76,9 @@ describe('the storage', () => {
   it('finds what is due by an index, however large the table is', async () => {
     const many = Array.from({ length: 5000 }, () => [randomUUID(), 'example-crm', 's', '{}', '2026-01-31T09:00', 1]);
     await pool.query(`INSERT INTO ${table} (id, type, secret, options, due_at, version) VALUES ?`, [many]);
-    const due = `EXPLAIN SELECT id FROM ${table} FORCE INDEX (by_due_at) WHERE due_at <= ? ORDER BY due_at LIMIT 5`;
+    // MySQL 9 gives a plan as a tree unless it is asked for a table.
+    const due = `EXPLAIN FORMAT = TRADITIONAL SELECT id FROM ${table} FORCE INDEX (by_due_at)
+      WHERE due_at <= ? ORDER BY due_at LIMIT 5`;
     const [plan] = await pool.query<RowDataPacket[]>(due, ['2020-01-01']);
     expect(plan[0]).toMatchObject({ type: 'range', key: 'by_due_at' });
   });
