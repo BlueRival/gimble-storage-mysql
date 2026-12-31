@@ -1,0 +1,29 @@
+{
+  "coverage": {
+    "lines": 100,
+    "branches": 100,
+    "functions": 100,
+    "statements": 100
+  },
+  "testSeconds": 0.1,
+  "lintWarnings": 0,
+  "vulnerabilities": 0,
+  "size": {
+    "bytes": 63451,
+    "ceiling": 123724,
+    "comparables": [
+      {
+        "name": "express-mysql-session",
+        "version": "3.0.3",
+        "bytes": 31091,
+        "why": "Keeps sessions in MySQL."
+      },
+      {
+        "name": "@keyv/mysql",
+        "version": "6.2.0",
+        "bytes": 166868,
+        "why": "A MySQL storage behind a common interface."
+      }
+    ]
+  }
+}

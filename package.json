@@ -1,0 +1,78 @@
+{
+  "name": "@gimble/storage-mysql",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Keeps the CRM connections of Gimble in a MySQL database.",
+  "homepage": "https://bluerival.com/oss/gimble/storage-mysql",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueRival/gimble-storage-mysql.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BlueRival/gimble-storage-mysql/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "BlueRival Software",
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/mark-commonjs.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --coverage",
+    "test:live": "vitest run --config vitest.live.config.mts",
+    "format": "prettier --write .",
+    "files": "git ls-files -z --cached --others --exclude-standard",
+    "lint": "prettier --check . && oxlint && npm run -s files | node scripts/check-suppressions.mjs && npm run typecheck && npm run -s files | node scripts/check-ascii.mjs",
+    "check:package": "npm run build && publint && attw --pack . && npm run -s check:maps",
+    "check:maps": "npm pack --dry-run --json --ignore-scripts | node scripts/check-maps.mjs",
+    "metrics": "npm test && npm pack --dry-run --json > coverage/pack.json && (oxlint -f json > coverage/lint.json || true) && (npm audit --json > coverage/audit.json || true) && node .github/scripts/metrics.mts write",
+    "prepack": "npm run build",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "peerDependencies": {
+    "@gimble/core": ">=0.1.0 <0.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@gimble/core": "0.1.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "fast-check": "^5.0.1",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "3.10.3",
+    "publint": "^0.3.25",
+    "typescript": "~7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "mysql2": "^3.27.0",
+    "zod": "^4.6.7"
+  }
+}
